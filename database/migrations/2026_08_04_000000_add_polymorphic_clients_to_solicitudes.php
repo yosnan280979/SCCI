@@ -8,6 +8,7 @@ class AddPolymorphicClientsToSolicitudes extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             // Hacer nullable la FK actual
             $table->integer('Id Cliente')->nullable()->change();
@@ -20,6 +21,7 @@ class AddPolymorphicClientsToSolicitudes extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             $table->integer('Id Cliente')->nullable(false)->change();
             $table->dropColumn(['tipo_cliente', 'id_cliente_referencia']);

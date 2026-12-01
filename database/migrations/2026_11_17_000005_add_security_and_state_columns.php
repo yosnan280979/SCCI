@@ -9,6 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Nomenclador Usuarios', function (Blueprint $table) {
             $table->timestamp('password_changed_at')->nullable();
             $table->unsignedSmallInteger('failed_login_attempts')->default(0);
@@ -27,6 +28,7 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             $table->dropIndex('idx_sol_estado');
             $table->dropColumn('estado');

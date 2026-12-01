@@ -8,6 +8,7 @@ class AddUsuarioToSolicitudesTable extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             $table->string('Usuario')->nullable()->after('Id Centro Balance');
         });
@@ -15,6 +16,7 @@ class AddUsuarioToSolicitudesTable extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             $table->dropColumn('Usuario');
         });

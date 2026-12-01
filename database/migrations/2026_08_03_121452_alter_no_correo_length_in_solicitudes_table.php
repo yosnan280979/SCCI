@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             // Cambiar la longitud de 'No correo' a 20 caracteres (o la que necesites)
             $table->string('No correo', 20)->nullable()->change();
@@ -20,6 +21,7 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             // Revertir a la longitud anterior (ej. 4)
             $table->string('No correo', 4)->nullable()->change();

@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('Nomenclador Especialistas')) return;
         Schema::table('Nomenclador Usuarios', function (Blueprint $table) {
             $table->string('Correo', 255)->nullable()->after('Nombre completo');
         });
@@ -18,6 +19,7 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (!Schema::hasTable('Nomenclador Especialistas')) return;
         Schema::table('Nomenclador Usuarios', function (Blueprint $table) {
             $table->dropColumn('Correo');
         });
