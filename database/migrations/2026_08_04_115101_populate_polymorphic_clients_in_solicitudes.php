@@ -8,6 +8,7 @@ class PopulatePolymorphicClientsInSolicitudes extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('clientes_estatales') || !Schema::hasTable('Solicitudes')) return;
         // Obtener todas las solicitudes que tienen Id Cliente pero tipo_cliente null
         $solicitudes = DB::table('Solicitudes')
             ->whereNotNull('Id Cliente')

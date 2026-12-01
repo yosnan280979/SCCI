@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('clientes_estatales')) return;
         Schema::table('clientes_estatales', function (Blueprint $table) {
             // Agregar columnas que están en el Excel pero faltan en la BD
             if (!Schema::hasColumn('clientes_estatales', 'no_cons')) {
@@ -40,6 +41,7 @@ return new class extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('clientes_estatales')) return;
         Schema::table('clientes_estatales', function (Blueprint $table) {
             $table->dropColumn([
                 'no_cons',

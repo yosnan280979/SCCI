@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('clientes_estatales')) return;
         Schema::table('clientes_estatales', function (Blueprint $table) {
             for ($year = 2020; $year <= 2026; $year++) {
                 $column = 'anio_' . $year;
@@ -20,6 +21,7 @@ return new class extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('clientes_estatales')) return;
         Schema::table('clientes_estatales', function (Blueprint $table) {
             for ($year = 2020; $year <= 2026; $year++) {
                 $table->dropColumn('anio_' . $year);

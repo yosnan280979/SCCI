@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('clientes_estatales')) return;
         Schema::table('clientes_estatales', function (Blueprint $table) {
             // Eliminar columnas problemáticas si existen
             $columnsToDrop = ['nombre_director', 'codigo_nit', 'resolucion_director', 'convenios_firmados', 'anno_2020', 'anno_2021', 'anno_2022', 'anno_2023', 'anno_2024', 'anno_2025', 'anno_2026', 'anio_2020', 'anio_2021', 'anio_2022', 'anio_2023', 'anio_2024', 'anio_2025', 'anio_2026'];
@@ -76,6 +77,7 @@ return new class extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('clientes_estatales')) return;
         // Opcional
     }
 };

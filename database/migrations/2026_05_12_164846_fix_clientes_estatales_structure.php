@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('clientes_estatales')) return;
         Schema::table('clientes_estatales', function (Blueprint $table) {
             // Cambiar id a autoincremental y clave primaria (si no lo es)
             // Primero lo convertimos a unsigned integer
@@ -20,6 +21,7 @@ return new class extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('clientes_estatales')) return;
         Schema::table('clientes_estatales', function (Blueprint $table) {
             $table->integer('id')->nullable(false)->change();
             $table->integer('ministerio')->nullable()->change();
