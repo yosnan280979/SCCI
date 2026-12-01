@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('clientes_fgne')) return;
         Schema::table('clientes_fgne', function (Blueprint $table) {
             // Eliminar columnas duplicadas o sobrantes
             $columnsToDrop = [
@@ -64,6 +65,7 @@ return new class extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('clientes_fgne')) return;
         Schema::table('clientes_fgne', function (Blueprint $table) {
             // Opcional: restaurar las columnas eliminadas
             if (!Schema::hasColumn('clientes_fgne', 'representante')) {

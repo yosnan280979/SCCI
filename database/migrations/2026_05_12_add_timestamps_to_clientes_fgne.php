@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('clientes_fgne')) return;
         if (!Schema::hasColumn('clientes_fgne', 'created_at')) {
             Schema::table('clientes_fgne', function (Blueprint $table) {
                 $table->timestamp('created_at')->nullable()->useCurrent();
@@ -22,6 +23,7 @@ return new class extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('clientes_fgne')) return;
         Schema::table('clientes_fgne', function (Blueprint $table) {
             $table->dropColumn(['created_at', 'updated_at']);
         });

@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('clientes_fgne')) return;
         Schema::table('clientes_fgne', function (Blueprint $table) {
             // 1️⃣ Añadir columnas básicas que podrían faltar (sin 'after' para evitar errores)
             if (!Schema::hasColumn('clientes_fgne', 'representacion')) {
@@ -47,6 +48,7 @@ return new class extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('clientes_fgne')) return;
         Schema::table('clientes_fgne', function (Blueprint $table) {
             $table->dropColumn([
                 'ci_representante',
