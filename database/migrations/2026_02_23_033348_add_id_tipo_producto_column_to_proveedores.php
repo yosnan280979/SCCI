@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
-        // Agregar la columna solo si no existe
+        if (!Schema::hasTable('Nomenclador Proveedores')) return;
         if (!Schema::hasColumn('Nomenclador Proveedores', 'Id Tipo Producto')) {
             Schema::table('Nomenclador Proveedores', function (Blueprint $table) {
                 $table->integer('Id Tipo Producto')->nullable()->after('Productos');
@@ -18,6 +18,7 @@ return new class extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('Nomenclador Proveedores')) return;
         Schema::table('Nomenclador Proveedores', function (Blueprint $table) {
             if (Schema::hasColumn('Nomenclador Proveedores', 'Id Tipo Producto')) {
                 $table->dropColumn('Id Tipo Producto');
