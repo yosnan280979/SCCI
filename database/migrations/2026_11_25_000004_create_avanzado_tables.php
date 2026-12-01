@@ -55,7 +55,7 @@ return new class extends Migration
                 $table->index('contrato_id', 'idx_clausula_contrato');
             });
         }
-        if (!Schema::hasColumns('Nomenclador Paises', ['latitud', 'longitud'])) {
+        if (Schema::hasTable('Nomenclador Paises') && !Schema::hasColumns('Nomenclador Paises', ['latitud', 'longitud'])) {
             Schema::table('Nomenclador Paises', function (Blueprint $table) {
                 $table->decimal('latitud', 10, 6)->nullable()->after('País');
                 $table->decimal('longitud', 10, 6)->nullable()->after('latitud');
@@ -69,8 +69,10 @@ return new class extends Migration
         Schema::dropIfExists('conciliaciones');
         Schema::dropIfExists('firma_digital');
         Schema::dropIfExists('user_2fa');
-        Schema::table('Nomenclador Paises', function (Blueprint $table) {
-            $table->dropColumn(['latitud', 'longitud']);
-        });
+        if (Schema::hasTable('Nomenclador Paises') && Schema::hasColumns('Nomenclador Paises', ['latitud','longitud'])) {
+            Schema::table('Nomenclador Paises', function (Blueprint $table) {
+                $table->dropColumn(['latitud', 'longitud']);
+            });
+        }
     }
 };
