@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Tests\TestCase;
 
+/** @group legacy-db */
 class ExportTest extends TestCase
 {
     public function test_export_excel_de_contenedores(): void

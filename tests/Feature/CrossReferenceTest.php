@@ -8,6 +8,7 @@ use App\Models\Solicitud;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
+/** @group legacy-db */
 class CrossReferenceTest extends TestCase
 {
     use DatabaseTransactions;

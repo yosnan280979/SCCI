@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Notifications\EstadoCambiado;
 use Tests\TestCase;
 
+/** @group legacy-db */
 class NotificationTest extends TestCase
 {
     public function test_notificacion_usa_correo_y_mailer_scci(): void

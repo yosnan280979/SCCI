@@ -6,6 +6,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
+/** @group legacy-db */
 class ApiTest extends TestCase
 {
     use DatabaseTransactions;

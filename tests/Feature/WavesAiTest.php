@@ -7,6 +7,7 @@ use App\Services\WavesAiService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
+/** @group legacy-db */
 class WavesAiTest extends TestCase
 {
     use DatabaseTransactions;

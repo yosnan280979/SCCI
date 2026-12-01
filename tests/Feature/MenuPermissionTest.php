@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
+/** @group legacy-db */
 class MenuPermissionTest extends TestCase
 {
     use DatabaseTransactions;

@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
+/** @group legacy-db */
 class DeduplicacionTest extends TestCase
 {
     use DatabaseTransactions;

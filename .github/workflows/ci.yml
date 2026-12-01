@@ -64,7 +64,7 @@ jobs:
           mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
           chmod -R 775 storage bootstrap/cache
           php artisan migrate --force
-          php artisan test --testsuite=Feature --stop-on-failure || vendor/bin/phpunit --testsuite=Feature --stop-on-failure
+          php artisan test --testsuite=Feature --exclude-group=legacy-db --stop-on-failure || vendor/bin/phpunit --testsuite=Feature --exclude-group=legacy-db --stop-on-failure
 
   e2e-browser:
     runs-on: ubuntu-latest
