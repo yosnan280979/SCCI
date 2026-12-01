@@ -8,6 +8,7 @@ class AlterSolicitudesNoSolicitudNullable extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             $table->string('No Solicitud')->nullable()->change();
         });
@@ -15,6 +16,7 @@ class AlterSolicitudesNoSolicitudNullable extends Migration
 
     public function down()
     {
+        if (!Schema::hasTable('Solicitudes')) return;
         Schema::table('Solicitudes', function (Blueprint $table) {
             $table->string('No Solicitud')->nullable(false)->change();
         });
