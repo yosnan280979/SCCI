@@ -25,9 +25,15 @@ return new class extends Migration
                 $table->string('remember_token')->nullable();
                 $table->timestamps();
 
-                $table->foreign('Id Tipo Usuario')->references('Id Tipo Usuario')->on('Nomenclador Tipos Usuarios');
-                $table->foreign('Id Area')->references('Id Area')->on('Nomenclador Areas');
-                $table->foreign('Id Especialista')->references('Id especialista')->on('Nomenclador Especialistas');
+                if (Schema::hasTable('Nomenclador Tipos Usuarios')) {
+                    $table->foreign('Id Tipo Usuario')->references('Id Tipo Usuario')->on('Nomenclador Tipos Usuarios');
+                }
+                if (Schema::hasTable('Nomenclador Areas')) {
+                    $table->foreign('Id Area')->references('Id Area')->on('Nomenclador Areas');
+                }
+                if (Schema::hasTable('Nomenclador Especialistas')) {
+                    $table->foreign('Id Especialista')->references('Id especialista')->on('Nomenclador Especialistas');
+                }
             });
         }
     }

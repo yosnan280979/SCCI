@@ -28,7 +28,11 @@ jobs:
       - name: Copy env
         run: cp .env.example .env || true
       - name: Install composer deps
-        run: composer install --no-interaction --prefer-dist --no-progress --no-scripts
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Prepare storage dirs
+        run: |
+          mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
+          chmod -R 775 storage bootstrap/cache --no-scripts
       - name: Generate key
         run: php artisan key:generate --force || true
       - name: Discover packages
@@ -55,8 +59,12 @@ jobs:
           DB_DATABASE: scci_test
           DB_USERNAME: root
           DB_PASSWORD: root
+          APP_ENV: testing
         run: |
-          php artisan test --testsuite=Feature --stop-on-failure || phpunit --testsuite=Feature --stop-on-failure
+          mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
+          chmod -R 775 storage bootstrap/cache
+          php artisan migrate --force
+          php artisan test --testsuite=Feature --stop-on-failure || vendor/bin/phpunit --testsuite=Feature --stop-on-failure
 
   e2e-browser:
     runs-on: ubuntu-latest
@@ -83,6 +91,8 @@ jobs:
       - name: Install deps
         run: |
           cp .env.example .env || true
+          mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
+          chmod -R 775 storage bootstrap/cache
           composer install --no-interaction --prefer-dist --no-progress --no-scripts
           npm ci || npm install
           npx playwright install --with-deps chromium
