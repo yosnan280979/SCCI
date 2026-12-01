@@ -27,12 +27,12 @@ jobs:
           coverage: none
       - name: Copy env
         run: cp .env.example .env || true
-      - name: Install composer deps
-        run: composer install --no-interaction --prefer-dist --no-progress
       - name: Prepare storage dirs
         run: |
           mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
-          chmod -R 775 storage bootstrap/cache --no-scripts
+          chmod -R 775 storage bootstrap/cache
+      - name: Install composer deps
+        run: composer install --no-interaction --prefer-dist --no-progress --no-scripts
       - name: Generate key
         run: php artisan key:generate --force || true
       - name: Discover packages
