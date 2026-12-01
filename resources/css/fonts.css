@@ -1,0 +1,65 @@
+/*
+|--------------------------------------------------------------------------
+| SCCI · Fuentes Locales
+|--------------------------------------------------------------------------
+| Estructura esperada:
+|   public/fonts/inter/Inter-Regular.woff2
+|   public/fonts/inter/Inter-Medium.woff2
+|   public/fonts/inter/Inter-SemiBold.woff2
+|   public/fonts/inter/Inter-Bold.woff2
+|   public/fonts/jetbrains/JetBrainsMono-Regular.woff2
+|   public/fonts/jetbrains/JetBrainsMono-Bold.woff2
+|
+| Si aún no tienes los archivos, el sistema usa system-ui como fallback
+| (font-display: swap ya está configurado).
+|--------------------------------------------------------------------------
+*/
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/jetbrains/JetBrainsMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/jetbrains/JetBrainsMono-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+}
